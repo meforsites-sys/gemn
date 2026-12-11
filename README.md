@@ -14,3 +14,10 @@
 ```bash
 ./gradlew assembleDebug
 ```
+
+## بناء APK وإصداره (GitHub Actions)
+- يوجد workflow جاهز `.github/workflows/build-apk.yml` يبني `app-debug.apk` عند كل push إلى `main` ويرفعه كـ Artifact باسم `English-6th-Prep-2027-APK`.
+- التشغيل اليدوي: تبويب Actions ← Build Android APK ← Run workflow.
+- البناء محلياً: `./gradlew assembleDebug` (يتطلب JDK 17 وAndroid SDK).
+- APK موقّع بإصدار (Release): فعّل أسرار التوقيع في `Settings > Secrets and variables > Actions` بهذه الأسماء: `KEYSTORE_BASE64` (ملف الـ keystore بصيغة base64) و`KEYSTORE_PASSWORD` و`KEY_ALIAS` و`KEY_PASSWORD`. لا تُرفع ملفات `*.jks` أو كلمات المرور إلى المستودع أبداً (مستثناة في `.gitignore`).
+- `preview.html` في هذا المستودع نسخة معاينة بملف واحد للاطّلاع دون تثبيت.
